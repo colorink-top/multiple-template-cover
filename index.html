@@ -98,10 +98,8 @@
       </table>
     </div>
     <script>
-      const showFront = (documentInfo) => {};
-      const showBack = (documentInfo) => {};
       window.joppInit = async (opts) => {
-        const { templateInfo, documentInfo } = opts;
+        const { templateInfo, documentInfo, pdfInfo } = opts;
         const { title, url, origin, hostname } = documentInfo;
         const frontCover = document.querySelector(".front.cover");
         const description = document.querySelector(".description");
@@ -125,10 +123,11 @@
             backCover.style.display = "";
             const titleEl = backCover.querySelector(".title");
             const linkEl = backCover.querySelector(".link");
+            const saveDate = backCover.querySelector('.save-date')
             titleEl.innerText = title;
-            linkEl.innerText = hostname;
+            linkEl.innerText = url;
             linkEl.href = url;
-
+            saveDate.innerText = new Date(pdfInfo.createdAt).toLocalString()
             break;
           }
         }
