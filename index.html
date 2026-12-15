@@ -87,8 +87,8 @@
           </tr>
           <tr>
             <td>Source:</td>
-            <td class="link">
-              <a
+            <td>
+              <a class="link"
                 href="https://chromewebstore.google.com/detail/just-one-page-pdf/fgbhbfdgdlojklkbhdoilkdlomoilbpl"
                 >https://chromewebstore.google.com/detail/just-one-page-pdf/fgbhbfdgdlojklkbhdoilkdlomoilbpl</a
               >
@@ -109,7 +109,7 @@
         backCover.style.display = "none";
 
         switch (templateInfo.type) {
-          case "multiplePageFrontCover": {
+          case "multiplePageFront": {
             frontCover.style.display = "";
             description.style.display = "";
             const titleEl = frontCover.querySelector(".title");
@@ -119,7 +119,7 @@
             linkEl.href = url;
             break;
           }
-          case "multiplePageBackCover": {
+          case "multiplePageBack": {
             backCover.style.display = "";
             const titleEl = backCover.querySelector(".title");
             const linkEl = backCover.querySelector(".link");
